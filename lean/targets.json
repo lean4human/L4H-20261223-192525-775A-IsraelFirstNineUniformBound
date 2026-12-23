@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-192525-775A-IsraelFirstNineUniformBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "48f20adcd4a02e02d752cd00d0d83ee8e4f5bd86b28409f6566f8a81f05e8a2f",
+      "source": {
+        "revision": "c55cffb54e394f79739e2d9946cb3ff837cc7828",
+        "path": "README.md",
+        "sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Uniform upper bound for the least exponent.",
+        "prior_credit": "Robert Israel proposed this bound in OEIS A391120. In Open Math Agents, azmiozgen gave a statement, kelanok classified the bases with no occurrence, and kelanok and YizhiJiao gave conditional reductions."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs $a(n)\\le12$ for every positive integer $n$? In other words, whenever a power of $n$ contains a nine, must one of $n,n^2,\\ldots,n^{12}$ already contain one?",
+          "title": "Must a nine appear within the first twelve powers if it appears at all?",
+          "value": "A uniform upper bound would turn an unbounded wait for a first occurrence into a test of twelve powers."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $a(n)$ 为使 $n^k$ 的十进制表示中至少有一位是 $9$ 的最小正整数 $k$。若不存在这样的指数，令 $a(n)=-1$。\n\n是否对每个正整数 $n$ 都有 $a(n)\\le12$？换句话说，只要 $n$ 的某个正整数次幂含有 $9$，那么 $n,n^2,\\ldots,n^{12}$ 中是否一定有一项含有 $9$？",
+          "title": "整数的幂中一旦会出现数字九，是否前十二次幂中就会出现？",
+          "value": "若上界成立，只需查看前十二次幂就能判断九是否会出现。"
+        }
+      }
+    }
+  }
 }
