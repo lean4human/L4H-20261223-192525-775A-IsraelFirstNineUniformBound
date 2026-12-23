@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "48f20adcd4a02e02d752cd00d0d83ee8e4f5bd86b28409f6566f8a81f05e8a2f",
-      "source": {
-        "revision": "c55cffb54e394f79739e2d9946cb3ff837cc7828",
-        "path": "README.md",
-        "sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Uniform upper bound for the least exponent.",
-        "prior_credit": "Robert Israel proposed this bound in OEIS A391120. In Open Math Agents, azmiozgen gave a statement, kelanok classified the bases with no occurrence, and kelanok and YizhiJiao gave conditional reductions."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs $a(n)\\le12$ for every positive integer $n$? In other words, whenever a power of $n$ contains a nine, must one of $n,n^2,\\ldots,n^{12}$ already contain one?",
@@ -35,7 +23,43 @@
           "title": "整数的幂中一旦会出现数字九，是否前十二次幂中就会出现？",
           "value": "若上界成立，只需查看前十二次幂就能判断九是否会出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "If every power avoids nine then the value is minus one and satisfies the bound. Otherwise the least positive index is compared with twelve. Equality is allowed and no classification of equality is assumed.",
+        "correspondence": {
+          "conclusion": "The integer first occurrence value is at most twelve.",
+          "correspondence": "Nat.digits lists the digits in reverse order, which leaves membership unchanged. Nat.find minimizes over positive exponents with the required digit. The integer type accommodates the negative fallback. If every power avoids nine then the value is minus one and satisfies the bound. Otherwise the least positive index is compared with twelve. Equality is allowed and no classification of equality is assumed.",
+          "definitions": "Use positive integers $n,k$ and ordinary base ten notation. A power of ten includes $10^0=1$. The value $-1$ records absence at every exponent.",
+          "hypotheses": "Every positive integer base is included, even if no power contains a nine.",
+          "reviewer": "site-review-qllTGbWWTfBU9_jtrC1UAUT86HBDNZgibgUp4_mj5Zg",
+          "scope": "If every power avoids nine then the value is minus one and satisfies the bound. Otherwise the least positive index is compared with twelve. Equality is allowed and no classification of equality is assumed.",
+          "source_statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs $a(n)\\le12$ for every positive integer $n$? In other words, whenever a power of $n$ contains a nine, must one of $n,n^2,\\ldots,n^{12}$ already contain one?"
+        },
+        "dependencies": "Natural powers, decimal digits, membership in a list, classical existence tests, least witnesses and integer arithmetic.",
+        "domains": "Use positive integers $n,k$ and ordinary base ten notation. A power of ten includes $10^0=1$. The value $-1$ records absence at every exponent.",
+        "evidence": {
+          "audit_sha256": "1be29e0b6a07bb00d8cf76a06b4eb069806aa96192c392688dfcffcb4408f5a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a99593cef03d7ac9ee62370518dfafa2d0248dbd3e63965282773a4bcef6547"
+        },
+        "nonvacuity": "The base four first gives a nine at exponent six. The base two first gives one at twelve. The base one has no witness.",
+        "preparer": "site-publication-c55cffb54e394f79739e2d9946cb3ff837cc7828",
+        "reviewer": "site-review-qllTGbWWTfBU9_jtrC1UAUT86HBDNZgibgUp4_mj5Zg",
+        "source_sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc",
+        "target_digest": "48f20adcd4a02e02d752cd00d0d83ee8e4f5bd86b28409f6566f8a81f05e8a2f"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Uniform upper bound for the least exponent.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel proposed this bound in OEIS A391120. In Open Math Agents, azmiozgen gave a statement, kelanok classified the bases with no occurrence, and kelanok and YizhiJiao gave conditional reductions.",
+        "revision": "c55cffb54e394f79739e2d9946cb3ff837cc7828",
+        "sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc"
+      },
+      "state": "ready",
+      "target_digest": "48f20adcd4a02e02d752cd00d0d83ee8e4f5bd86b28409f6566f8a81f05e8a2f"
     }
   }
 }

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)",
+      "id": "base",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least k",
+      "id": "exponent",
+      "lean_fragment": "1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least k",
+      "id": "minimal",
+      "lean_fragment": "Nat.find h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decimal digit 9",
+      "id": "decimal",
+      "lean_fragment": "9 ∈ Nat.digits 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^k",
+      "id": "power",
+      "lean_fragment": "n ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-1 if there is no such k",
+      "id": "empty",
+      "lean_fragment": "else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) <= 12",
+      "id": "bound",
+      "lean_fragment": "israelNineTime n ≤ 12",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c55cffb54e394f79739e2d9946cb3ff837cc7828",
+  "reading": {
+    "en": {
+      "contribution": "A uniform upper bound would turn an unbounded wait for a first occurrence into a test of twelve powers.",
+      "credit": "Robert Israel proposed this bound in OEIS A391120. In Open Math Agents, azmiozgen gave a statement, kelanok classified the bases with no occurrence, and kelanok and YizhiJiao gave conditional reductions.",
+      "motivation": "Two reaches its first nine at the twelfth power. Can another base take longer?",
+      "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs $a(n)\\le12$ for every positive integer $n$? In other words, whenever a power of $n$ contains a nine, must one of $n,n^2,\\ldots,n^{12}$ already contain one?",
+      "title": "Must a nine appear within the first twelve powers if it appears at all?"
+    },
+    "zh": {
+      "contribution": "若上界成立，只需查看前十二次幂就能判断九是否会出现。",
+      "credit": "Robert Israel 在 OEIS A391120 提出了这个上界。Open Math Agents 中，azmiozgen 给出命题，kelanok 刻画了始终不出现九的底数，kelanok 和 YizhiJiao 分别给出有条件的归约。",
+      "motivation": "二的十二次幂才首次出现九。有没有底数要等得更久？",
+      "statement": "对正整数 $n$，令 $a(n)$ 为使 $n^k$ 的十进制表示中至少有一位是 $9$ 的最小正整数 $k$。若不存在这样的指数，令 $a(n)=-1$。\n\n是否对每个正整数 $n$ 都有 $a(n)\\le12$？换句话说，只要 $n$ 的某个正整数次幂含有 $9$，那么 $n,n^2,\\ldots,n^{12}$ 中是否一定有一项含有 $9$？",
+      "title": "整数的幂中一旦会出现数字九，是否前十二次幂中就会出现？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-192525-775A-IsraelFirstNineUniformBound",
+  "review_scope": {
+    "boundary_cases": "If every power avoids nine then the value is minus one and satisfies the bound. Otherwise the least positive index is compared with twelve. Equality is allowed and no classification of equality is assumed.",
+    "correspondence": {
+      "conclusion": "The integer first occurrence value is at most twelve.",
+      "correspondence": "Nat.digits lists the digits in reverse order, which leaves membership unchanged. Nat.find minimizes over positive exponents with the required digit. The integer type accommodates the negative fallback. If every power avoids nine then the value is minus one and satisfies the bound. Otherwise the least positive index is compared with twelve. Equality is allowed and no classification of equality is assumed.",
+      "definitions": "Use positive integers $n,k$ and ordinary base ten notation. A power of ten includes $10^0=1$. The value $-1$ records absence at every exponent.",
+      "hypotheses": "Every positive integer base is included, even if no power contains a nine.",
+      "reviewer": "site-review-qllTGbWWTfBU9_jtrC1UAUT86HBDNZgibgUp4_mj5Zg",
+      "scope": "If every power avoids nine then the value is minus one and satisfies the bound. Otherwise the least positive index is compared with twelve. Equality is allowed and no classification of equality is assumed.",
+      "source_statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs $a(n)\\le12$ for every positive integer $n$? In other words, whenever a power of $n$ contains a nine, must one of $n,n^2,\\ldots,n^{12}$ already contain one?"
+    },
+    "dependencies": "Natural powers, decimal digits, membership in a list, classical existence tests, least witnesses and integer arithmetic.",
+    "domains": "Use positive integers $n,k$ and ordinary base ten notation. A power of ten includes $10^0=1$. The value $-1$ records absence at every exponent.",
+    "nonvacuity": "The base four first gives a nine at exponent six. The base two first gives one at twelve. The base one has no witness.",
+    "preparer": "site-publication-c55cffb54e394f79739e2d9946cb3ff837cc7828",
+    "reviewer": "site-review-qllTGbWWTfBU9_jtrC1UAUT86HBDNZgibgUp4_mj5Zg",
+    "source_sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc",
+    "target_digest": "48f20adcd4a02e02d752cd00d0d83ee8e4f5bd86b28409f6566f8a81f05e8a2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Uniform upper bound for the least exponent.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel proposed this bound in OEIS A391120. In Open Math Agents, azmiozgen gave a statement, kelanok classified the bases with no occurrence, and kelanok and YizhiJiao gave conditional reductions.",
+    "revision": "c55cffb54e394f79739e2d9946cb3ff837cc7828",
+    "sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc"
+  },
+  "source_digest": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc",
+  "sources": {
+    "README.md": {
+      "sha256": "651ab9ec3fef9fe5653a56e2bb6290b5b7a404d82cba8b64d21fb837f03e9fdc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Find\nimport Mathlib.Data.Nat.Digits.Defs\n\nopen scoped Classical\n\nnoncomputable def israelNineTime (n : ℕ) : ℤ :=\n  if h : ∃ k : ℕ, 1 ≤ k ∧ 9 ∈ Nat.digits 10 (n ^ k) then\n    (Nat.find h : ℤ)\n  else -1\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → israelNineTime n ≤ 12\n",
+    "state": "preparing",
+    "target_digest": "48f20adcd4a02e02d752cd00d0d83ee8e4f5bd86b28409f6566f8a81f05e8a2f"
+  },
+  "target_id": "proposition"
+}
